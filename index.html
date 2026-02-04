@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="row">
+      <div class="logo">
+        <h1>blogger</h1>
+        <div class="cards">
+          <div class="card">Add blogs</div>
+          <div class="card">Add blogs</div>
+          <div class="card">Add blogs</div>
+        </div>
+      </div>
+      <div class="left">
+        <div class="head">
+          <p>Admin Panel</p>
+          <div class="round"></div>
+        </div>
+        <div class="main">
+          <div class="inputs">
+            <input type="text" placeholder="Author name" class="author" />
+            <input type="text" placeholder="Blog title" class="blog" />
+            <input type="date" placeholder="date" class="date" />
+          </div>
+          <button class="add">Add</button>
+          <button class="clear">Clear</button>
+          <div class="table">
+            <div class="header">
+              <h3>AUTHOR NAME</h3>
+              <h3 class="margin">BLOG TITLE</h3>
+              <h3 class="margin2">DATE</h3>
+              <h3>ACTION</h3>
+            </div>
+            <div class="rows-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const authorInput = document.querySelector(".author");
+      const blogInput = document.querySelector(".blog");
+      const dateInput = document.querySelector(".date");
+
+      const addBtn = document.querySelector(".add");
+      const clearBtn = document.querySelector(".clear");
+      const rowsContainer = document.querySelector(".rows-container");
+
+      addBtn.addEventListener("click", () => {
+        const author = authorInput.value.trim();
+        const blog = blogInput.value.trim();
+        const date = dateInput.value;
+
+        const row = document.createElement("div");
+        row.classList.add("rows");
+
+        row.innerHTML = `
+      <h3>${author}</h3>
+      <h3>${blog}</h3>
+      <h3>${date}</h3>
+      <h3 class="action" style="cursor:pointer;">✖</h3>
+    `;
+
+        row.querySelector(".action").addEventListener("click", () => {
+          row.remove();
+        });
+
+        rowsContainer.appendChild(row);
+
+        authorInput.value = "";
+        blogInput.value = "";
+        dateInput.value = "";
+      });
+
+      clearBtn.addEventListener("click", () => {
+        authorInput.value = "";
+        blogInput.value = "";
+        dateInput.value = "";
+      });
+
+      const logo = document.querySelector(".logo");
+      const cards = document.querySelector(".cards");
+      logo.addEventListener("click", function () {
+        cards.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
